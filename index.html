@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOX for Mac</title>
-<meta name="claude:search" content="Product site for VOX, a Mac menu-bar app that turns spoken Hungarian and English into a finished AI prompt. Bright orange page with two woven 3D cords, one per language, that knot, shake like a voice and pull straight into a tidy prompt as you scroll. Visitors scroll the story, hold a button to make the cords talk, push them with the pointer, then read details and setup steps. Launch page for a dictation or voice-to-text tool.">
+<meta name="claude:search" content="Product site for VOX, a Mac menu-bar app that turns spoken Hungarian and English into a finished AI prompt. Dark, cinematic page with one glass ring, the O of VOX, hanging over a wet floor; the light through it scatters while it speaks and comes into focus as keys, words and the prompt as you scroll. Visitors scroll the story, hold a button to make the ring talk, then read credits-style details and setup steps. Launch page for a dictation or voice-to-text tool.">
 <meta name="description" content="Speak Hungarian, English or both, and paste a finished AI prompt.">
-<meta name="theme-color" content="#ff5c1c">
+<meta name="theme-color" content="#071517">
 <meta property="og:title" content="VOX for Mac">
 <meta property="og:description" content="Talk messy. Paste clean. Speak Hungarian, English or both, and paste a finished AI prompt.">
 <meta property="og:type" content="website">
@@ -16,139 +16,119 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--orange:#ff5c1c;--wine:#43061a;--blush:#ffe3d6;--gut:clamp(18px,4.4vw,72px)}
+:root{color-scheme:dark;--night:#071517;--light:#f7ecdc;--soft:#a9b9b8;--amber:#ffbd74;--ice:#a5dcf5;--gut:clamp(18px,4.4vw,72px)}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--orange);scroll-padding-top:20px}
-body{margin:0;background:var(--orange);color:var(--wine);font:500 18px/1.45 "Funnel Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-underline-offset:4px}
-p{margin:0;text-wrap:pretty}
-h1,h2,h3{font-family:"Funnel Display",system-ui,sans-serif;font-weight:700;margin:0;letter-spacing:-.035em;line-height:.94;text-wrap:balance}
-h2{font-size:clamp(46px,7.2vw,124px)}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+html{background:var(--night);scroll-padding-top:20px}
+body{margin:0;font-feature-settings:"lnum";background:var(--night);color:var(--light);font:500 20px/1.42 Ysabeau,"Gill Sans",Optima,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+p{margin:0;text-wrap:balance}
+h1,h2{font-weight:400;margin:0;letter-spacing:-.028em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(44px,6vw,104px)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:5px}
 
-nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px var(--gut)}
-.logo{display:block;padding:8px 0}
-.logo svg{display:block;width:84px;height:36px;overflow:visible}
-nav a:last-child{padding:11px 0;font-weight:600;text-decoration:none}
+nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut)}
+.logo{display:block;padding:8px 0}.logo svg{display:block;height:26px;width:auto}
+nav a:last-child{padding:10px 0;text-decoration:none;font-weight:600}
 
-.story{height:1100svh}
+.story{height:950svh}
 .view{position:sticky;top:0;height:100svh;overflow:hidden}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s}
 canvas.on{opacity:1}
-.step{position:absolute;inset:0;padding:clamp(84px,12vh,120px) var(--gut) clamp(28px,6vh,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:space-between;pointer-events:none}
-.step>*{will-change:transform}
+.step{position:absolute;inset:0;padding:0 var(--gut) clamp(30px,6.4vh,72px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:14px;text-align:center;pointer-events:none;text-shadow:0 0 28px #020a0bcc}
+.hero{background:linear-gradient(#0000 62%,#030c0ea6 86%)}
+.step:not(.hero){background:linear-gradient(#0000 58%,#030c0ecc 84%,#030c0e)}
 .js .step:not(:first-of-type){opacity:0;visibility:hidden}
 .step a,.step button{pointer-events:auto}
-.step p{font-size:clamp(18px,1.6vw,25px);line-height:1.35}
-h1{grid-column:1/9;font-size:clamp(60px,8.7vw,168px)}
-.hero .say{grid-column:1/6;max-width:30em;align-self:end}
-.top h2{grid-column:1/-1;text-align:center}
-.top .say{grid-column:4/10;text-align:center;align-self:end}
-.talk h2{grid-column:1/-1}
-.talk .say{grid-column:8/13;align-self:end}
-.right{align-content:center;row-gap:28px}
-.right h2,.right .say{grid-column:8/13}
-.left{align-content:center;row-gap:28px}
-.left h2,.left .say{grid-column:1/6}
-.left h2,.right h2{font-size:clamp(46px,5.8vw,108px)}
-.left .say{max-width:21em}
-.right.dark h2{margin-top:24vh}
-.say p+p{margin-top:14px}
-.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.act a,.act button,.go{display:inline-flex;align-items:center;min-height:54px;padding:12px 26px;border:0;border-radius:14px;background:var(--wine);color:#fff;font:600 18px/1.2 "Funnel Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.act button{background:#fff;color:var(--wine);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .1s}
-.act button.down{transform:scale(.95)}
-.dark{color:var(--blush)}
-.tag{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-weight:600;will-change:transform;pointer-events:none}
-.sleeve{background:var(--wine);color:#fff;padding:9px 16px;border-radius:9px;line-height:1.1}
-.light{background:#fff;color:var(--wine)}
-.key{font:500 60px/1 "Funnel Display",system-ui,sans-serif;text-align:center}
-.key small{display:block;margin-top:.5em;font:600 17px/1 "Funnel Sans",system-ui,sans-serif}
-.line{font-family:"Funnel Display",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1}
+.step p{font-size:clamp(19px,1.65vw,27px);line-height:1.34;max-width:36em}
+.hero h1{position:absolute;inset:0 var(--gut);display:flex;justify-content:space-between;align-items:center;font-size:clamp(46px,5.9vw,118px);padding-bottom:21vh}
+.hero h1 span{width:29vw;white-space:nowrap}
+.hero h1 span:first-child{text-align:right}.hero h1 span:last-child{text-align:left}
+.act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+.act a,.act button,.go{display:inline-flex;align-items:center;min-height:52px;padding:10px 28px 12px;border:0;border-radius:26px;background:var(--light);color:#0b1718;font:600 20px/1.2 Ysabeau,"Gill Sans",sans-serif;text-decoration:none;text-shadow:none;cursor:pointer}
+.act button{background:#0d2326cc;color:var(--light);box-shadow:inset 0 0 0 1px #f7ecdc66;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .3s,color .3s,box-shadow .5s}
+.act button.down{background:var(--amber);color:#1c0e02;box-shadow:0 0 70px #ff9d3f99}
+#subtitle{font-size:clamp(22px,2.3vw,36px);color:var(--amber)}#subtitle:lang(en){color:var(--ice)}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-.facts{position:relative;background:var(--wine);color:var(--blush);padding:clamp(40px,7vw,110px) var(--gut) clamp(80px,11vw,170px)}
-.facts dl{margin:clamp(40px,5vw,76px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.4vw,68px) clamp(28px,4vw,64px)}
-.facts dt{font:700 clamp(24px,2.3vw,36px)/1.05 "Funnel Display",system-ui,sans-serif;letter-spacing:-.025em;color:#ff8a57}
-.facts dd{margin:12px 0 0;max-width:36ch}
-
-.get{position:relative;background:var(--orange);padding:clamp(72px,9vw,150px) var(--gut) clamp(60px,7vw,110px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 0}
-.get .lead{grid-column:1/6}
-.get .lead p{margin-top:22px;max-width:32ch}
-.path{grid-column:7/13;position:relative}
-.path svg{position:absolute;left:0;top:0;width:72px;height:100%;overflow:visible}
-ol{list-style:none;margin:0;padding:0 0 0 108px}
-li{padding:14px 0 clamp(34px,4vw,60px);font-size:clamp(20px,1.8vw,28px);line-height:1.28}
-li b{display:block;font:700 clamp(28px,2.9vw,46px)/1 "Funnel Display",system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:10px}
-li:last-child{padding-bottom:0}
-footer{background:var(--orange);padding:22px var(--gut) 34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;font-size:15px}
+.credits{position:relative;padding:clamp(70px,11vw,180px) var(--gut);background:#030c0e}
+.credits h2,.get h2{text-align:center}
+.credits dl{margin:clamp(50px,6vw,96px) auto 0;max-width:1080px;display:grid;gap:clamp(30px,3.2vw,50px)}
+.credits div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,3vw,48px);align-items:baseline}
+.credits dt{text-align:right;color:var(--soft)}
+.credits dd{margin:0;font-size:clamp(25px,2.5vw,40px);line-height:1.12;letter-spacing:-.012em}
+.credits small{display:block;margin-top:8px;font-size:19px;line-height:1.4;letter-spacing:0;color:var(--soft);max-width:30em}
+.get{padding:clamp(80px,11vw,180px) var(--gut) clamp(60px,8vw,120px);text-align:center;background:radial-gradient(90% 46% at 50% 0,#6b3510 0,#2c2214 34%,#071517 100%)}
+.get>div p{margin:22px auto 0;max-width:32em}.get>div p+p{margin-top:12px}
+.get .need{color:#d9cdbb}
+ol{margin:clamp(56px,7vw,110px) auto 0;padding:0;max-width:760px;list-style:none;text-align:left;counter-reset:n;display:grid;gap:clamp(28px,3vw,44px)}
+li{counter-increment:n;display:grid;grid-template-columns:74px minmax(0,1fr);align-items:baseline}
+li::before{content:counter(n);font-size:52px;line-height:1;font-weight:300;color:var(--amber);font-feature-settings:"lnum"}
+li b{display:block;font-weight:500;font-size:clamp(27px,2.5vw,38px);line-height:1.1;letter-spacing:-.015em}
+li span{color:#c9d3d1;max-width:32em}
+footer{padding:26px var(--gut) 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;font-size:17px;color:var(--soft)}
 
 .flat .story{height:auto}.flat .view{position:static;height:auto}
-.flat .step{position:relative;inset:auto;opacity:1!important;visibility:visible!important;row-gap:24px;padding-block:90px 40px}
-.flat .step.dark{background:var(--wine)}
-.flat canvas,.flat .tag,.flat .act button{display:none}
+.flat .step{position:relative;opacity:1!important;visibility:visible!important;filter:none!important;background:none;padding-block:80px 30px}
+.flat .hero h1{position:static;padding:40px 0 20px;gap:.3em}
+.flat canvas,.flat .act button{display:none}
+.flat .hide{position:static;width:auto;height:auto;clip-path:none;white-space:pre-line}
 
 @media(max-width:820px){
-  .step{align-content:end;row-gap:16px;padding-bottom:30px}
-  .step>*{grid-column:1/-1!important;text-align:left!important}
-  .step h2{font-size:clamp(46px,13vw,84px)}
-  .right.dark h2{margin-top:0}
-  .hero{align-content:space-between;padding-top:84px}
-  h1{font-size:clamp(52px,15.8vw,130px)}
-  .facts dl{grid-template-columns:minmax(0,1fr)}
-  .get .lead,.path{grid-column:1/-1}
-  ol{padding-left:84px}.path svg{width:56px}
-  .key{font-size:44px}
+  .hero h1{display:block;text-align:center;inset:13vh var(--gut) auto;padding:0;font-size:clamp(40px,min(14vw,7.2svh),96px)}
+  .hero h1 span{display:block;width:auto;text-align:center!important}
+  h2{font-size:clamp(42px,11.4vw,76px)}
+  .credits div{grid-template-columns:minmax(0,1fr);gap:4px;text-align:center}.credits dt{text-align:center}.credits small{margin-inline:auto}
+  li{grid-template-columns:52px minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
 <main id="top">
 <div class="story" id="story"><div class="view" id="view">
   <canvas id="gl" aria-hidden="true"></canvas>
-  <nav aria-label="Main"><a class="logo" href="#top" aria-label="VOX"><svg viewBox="0 0 84 36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6C8 14 10 30 15 30S24 6 38 6 54 14 54 18 48 30 38 30 24 25 24 18 31 6 40 6C54 6 60 14 66 18S74 30 80 30M80 6C73 6 70 13 66 18S60 30 54 30"/></svg></a><a href="#get">Get VOX</a></nav>
+  <nav aria-label="Main"><a class="logo" href="#top" aria-label="VOX"><svg viewBox="0 0 92 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M1.500 2L13 28L24.500 2M66 2L89 28M88 2L67 28"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M45.500 1C54 1 60.500 7 60.500 15S54 29 45.500 29S30.500 23 30.500 15S37 1 45.500 1ZM47.500 4.500C40.500 3.500 36.500 7.500 35.500 13S37 24.500 43.500 25.500S54.500 22.500 55.500 17S54.500 5.500 47.500 4.500Z"/></svg></a><a href="#get">Get VOX</a></nav>
   <section class="step hero">
-    <h1>Talk messy. Paste clean.</h1>
-    <div class="say"><p>VOX is a menu-bar app for Mac. Speak Hungarian, English or both. It gives you a finished prompt for any AI.</p>
-      <div class="act"><a href="#get">Get VOX</a><button type="button" id="talk">Hold to talk</button></div></div>
+    <h1><span>Talk messy.</span> <span>Paste clean.</span></h1>
+    <p>VOX is a menu-bar app for Mac. Speak Hungarian, English or both, and it gives you a finished prompt for any AI.</p>
+    <div class="act"><a href="#get">Get VOX</a><button type="button" id="talk">Hold to talk</button></div>
   </section>
-  <section class="step top"><h2>Hold three keys</h2><div class="say"><p>VOX starts recording at once, in whatever app you are using. On a Mac, press them now.</p></div></section>
-  <section class="step talk"><h2>Mix your languages</h2><div class="say"><p>One sentence in Hungarian, the next in English. VOX hears where you pause and picks the language for each part.</p></div></section>
-  <section class="step right"><h2>Tie yourself in knots</h2><div class="say"><p>“Okay, an email to a client, we’re, um, a week behind. Legyen udvarias. New deadline is January tenth. No wait, the twelfth. És a dizájnert ne említsd.”</p></div></section>
-  <section class="step left"><h2>Let go, and it straightens out</h2><div class="say"><p>Claude finds what you meant, keeps every detail and invents nothing.</p></div></section>
-  <section class="step left"><h2>Now paste</h2><div class="say"><p>The prompt is already on your clipboard. There is no window to open.</p></div></section>
-  <section class="step right dark"><h2>Your voice stays home</h2><div class="say"><p>Whisper turns it into text on your Mac. The recording never leaves. Only the text goes to Claude.</p></div></section>
+  <section class="step"><h2>Hold three keys</h2><p>VOX starts recording at once, in whatever app you are using. On a Mac, press them now.</p></section>
+  <section class="step"><p id="subtitle" lang="hu" aria-live="off">Legyen udvarias, de ne túl hosszú.</p><h2>Speak both languages</h2><p>One sentence in Hungarian, the next in English. VOX hears where you pause and picks the language for each part.</p></section>
+  <section class="step"><h2>Say it badly</h2><p>Change your mind. Repeat yourself. Start in the middle. It all goes in.</p></section>
+  <section class="step"><p class="hide">Write a short, polite email to a client.
+– We are a week behind.
+– The new deadline is January 12.
+– Do not mention the designer.</p><h2>Let go, and it comes into focus</h2><p>Claude finds what you meant, keeps every detail and invents nothing. The prompt is already on your clipboard.</p></section>
+  <section class="step"><h2>Your voice stays with you</h2><p>Whisper turns it into text on your Mac, and the recording never leaves. Only a line of text goes to Claude.</p></section>
 </div></div>
 
-<section class="facts">
+<section class="credits">
   <h2>Good to know</h2>
   <dl>
-    <div><dt>It costs what you use</dt><dd>VOX works with your own Anthropic API key, kept in Keychain. You pay Anthropic directly.</dd></div>
-    <div><dt>Pauses help</dt><dd>Change language between sentences. In the middle of one, or with a faint voice, words can go missing.</dd></div>
-    <div><dt>No connection, no loss</dt><dd>Your raw words are copied instead. Send them to Claude later from the menu.</dd></div>
-    <div><dt>History is up to you</dt><dd>It is off until you turn it on, and then it stays in a file on your Mac.</dd></div>
-    <div><dt>What Anthropic keeps</dt><dd>With the default model, Anthropic keeps requests for 30 days.</dd></div>
-    <div><dt>What it needs</dt><dd>A Mac with Apple silicon, macOS 14 or later, and 1.7 GB of space for the app and its speech model.</dd></div>
+    <div><dt>Speech by</dt><dd>Whisper, on your own Mac<small>Change language between sentences. In the middle of one, or with a faint voice, words can go missing.</small></dd></div>
+    <div><dt>Prompts by</dt><dd>Claude, with your own Anthropic key<small>The key is kept in Keychain, and you pay Anthropic directly. With the default model, Anthropic keeps requests for 30 days.</small></dd></div>
+    <div><dt>If the connection drops</dt><dd>Your raw words, copied instead<small>Send them to Claude later from the menu.</small></dd></div>
+    <div><dt>History</dt><dd>Off, until you turn it on<small>Then it stays in a file on your Mac.</small></dd></div>
+    <div><dt>Now showing on</dt><dd>Macs with Apple silicon<small>macOS 14 or later, with 1.7 GB free for the app and its speech model.</small></dd></div>
   </dl>
 </section>
 
 <section class="get" id="get">
-  <div class="lead"><h2>Get VOX</h2><div id="state"><p>This is an early version. The public download isn’t open yet.</p></div><p>You need an <a href="https://platform.claude.com/settings/keys">Anthropic API key</a> with some credit.</p></div>
-  <div class="path"><svg id="thread" aria-hidden="true"></svg>
-    <ol>
-      <li><b>Unzip</b>Move VOX to Applications.</li>
-      <li><b>Open it, twice</b>macOS stops it the first time, because Apple hasn’t notarized this version. In System Settings, under Privacy &amp; Security, choose Open Anyway.</li>
-      <li><b>Allow the microphone</b>Then paste your API key.</li>
-      <li><b>Wait once</b>The speech model is 1.6 GB.</li>
-      <li><b>Hold ⌥⇧Space</b>Talk, then let go. Esc cancels.</li>
-    </ol>
-  </div>
+  <h2>Get VOX</h2>
+  <div><div id="state"><p>This is an early version. The public download isn’t open yet.</p></div><p class="need">You need an <a href="https://platform.claude.com/settings/keys">Anthropic API key</a> with some credit.</p></div>
+  <ol>
+    <li><div><b>Unzip VOX</b><span>Move it to Applications.</span></div></li>
+    <li><div><b>Open it, twice</b><span>macOS stops it the first time, because Apple hasn’t notarized this version. In System Settings, under Privacy &amp; Security, choose Open Anyway.</span></div></li>
+    <li><div><b>Allow the microphone</b><span>Then paste your API key.</span></div></li>
+    <li><div><b>Wait once</b><span>The speech model is 1.6 GB.</span></div></li>
+    <li><div><b>Hold ⌥⇧Space and talk</b><span>Let go when you are done. Esc cancels.</span></div></li>
+  </ol>
 </section>
 </main>
-<footer><span>VOX for Mac</span><span>Speech by OpenAI Whisper on Apple MLX. Voice shape from a Google FLEURS recording, CC BY 4.0.</span></footer>
+<footer><span>VOX for Mac</span><span>Speech recognition by OpenAI Whisper on Apple MLX. The ring moves to a Google FLEURS recording, CC BY 4.0.</span></footer>
 
 <script>
 // The public address of VOX.zip. Without one, the page says that the download isn't open yet.
@@ -159,22 +139,6 @@ if (DOWNLOAD) {
   link.className = 'go'; link.href = DOWNLOAD; link.textContent = 'Download VOX';
   note.textContent = 'An early version, 5 MB.';
   p.append(link); document.getElementById('state').replaceChildren(p, note);
-}
-// The cord beside the steps: a knot at each one, drawn as you scroll.
-{
-  const svg = document.getElementById('thread'), items = [...document.querySelectorAll('.path li')];
-  const draw = () => {
-    const x = 32, r = 17, box = svg.parentNode.getBoundingClientRect(), top = innerWidth > 820 ? document.getElementById('get').getBoundingClientRect().top - box.top : -8; let d = `M${x} ${top}`;
-    for (const li of items) { const y = li.offsetTop + 30; d += `L${x} ${y - 30}C${x} ${y - 8} ${x + 2 * r + 4} ${y - r - 8} ${x + 2 * r} ${y}S${x - 2 * r - 4} ${y + r + 8} ${x - 2 * r} ${y}S${x} ${y + 8} ${x} ${y + 34}`; }
-    svg.innerHTML = `<path d="${d}" fill="none" stroke="#43061a" stroke-width="13" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>`;
-    pull();
-  };
-  const pull = () => {
-    const box = svg.getBoundingClientRect(), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    svg.firstChild?.setAttribute('stroke-dashoffset', calm ? 0 : Math.min(1, Math.max(0, 1 - (innerHeight * .8 - box.top) / box.height)));
-  };
-  new ResizeObserver(draw).observe(svg.parentNode);
-  addEventListener('scroll', pull, {passive: true});
 }
 </script>
 <script type="module" src="scene.js"></script>
